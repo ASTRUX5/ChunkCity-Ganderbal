@@ -1,41 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chunk City | The Culinary Gold Standard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chunk City | Culinary Excellence Redefined</title>
     
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for High-End Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        gold: {
-                            400: '#F4D03F',
-                            500: '#D4AF37',
-                            600: '#B7950B',
-                        },
-                        obsidian: '#050505',
-                        surface: '#121212',
-                        glass: 'rgba(255, 255, 255, 0.03)',
-                    },
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
                     },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'spin-slow': 'spin 12s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
+                    colors: {
+                        brand: {
+                            50: '#fdf9f0',
+                            100: '#f9f0d8',
+                            200: '#f3e0b1',
+                            300: '#ecc980',
+                            400: '#e5b255',
+                            500: '#de9a33',
+                            600: '#d48228',
+                            700: '#af6622',
+                            800: '#8c511f',
+                            900: '#72431b',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
                         }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
                     }
                 }
             }
@@ -43,144 +58,221 @@
     </script>
 
     <style>
+        /* Base Reset & Utilities */
         body {
-            background-color: #050505;
+            background-color: #0a0a0a;
             color: #ffffff;
-            font-family: 'Space Grotesk', sans-serif;
             overflow-x: hidden;
         }
 
         /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
-
-        /* Gold Gradient Text */
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #F4D03F 0%, #D4AF37 50%, #B7950B 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: textShine 3s linear infinite;
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #de9a33;
         }
 
-        @keyframes textShine {
-            to { background-position: 200% center; }
+        /* Noise Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #de9a33 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #f3e0b1 0%, #de9a33 50%, #af6622 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         /* Glassmorphism */
-        .glass-panel {
-            background: rgba(18, 18, 18, 0.7);
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
-            backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
 
-        /* Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        .glass-strong {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Menu Item Hover */
-        .menu-item-card {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .menu-item-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px -5px rgba(212, 175, 55, 0.15);
-            border-color: rgba(212, 175, 55, 0.3);
+        /* Magnetic Button Effect */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
-        /* Added State Button */
-        .btn-added {
-            background-color: #10B981 !important; /* Emerald 500 */
-            color: white !important;
-            border-color: #10B981 !important;
-        }
-
-        /* Loader for images */
-        .img-skeleton {
-            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
-            background-size: 200% 100%;
-            animation: loading 1.5s infinite;
-        }
-        @keyframes loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        /* Floating Particles */
-        .particle {
+        /* Spotlight Effect */
+        .spotlight {
             position: absolute;
-            border-radius: 50%;
-            background: rgba(212, 175, 55, 0.3);
-            filter: blur(4px);
-            animation: floatParticle 10s infinite linear;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(222, 154, 51, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
             z-index: 0;
         }
-        @keyframes floatParticle {
-            0% { transform: translateY(0) translateX(0); opacity: 0; }
-            50% { opacity: 0.5; }
-            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+
+        /* Card Hover Effects */
+        .hover-lift {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(222, 154, 51, 0.2);
+        }
+
+        /* Accordion Animation */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+        .accordion-content.active {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #de9a33;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #0a0a0a;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #de9a33;
+            animation: pulse 2s infinite;
+        }
+
+        /* Image Mask */
+        .image-mask {
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+
+        /* Smooth Reveal Classes */
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        .char {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(to right, #1a1a1a, #1a1a1a);
+            background-clip: padding-box;
+            border: 1px solid transparent;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(222, 154, 51, 0.5), transparent 50%);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-black">
+<body class="antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Background Ambient Glow -->
-    <div class="fixed inset-0 pointer-events-none z-0">
-        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold-600/10 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-900/10 rounded-full blur-[120px]"></div>
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="text-center">
+            <div class="loader-text mb-4">CHUNK CITY</div>
+            <div class="w-48 h-0.5 bg-dark-700 mx-auto overflow-hidden">
+                <div class="h-full bg-brand-500 w-0 transition-all duration-1000" id="loader-bar"></div>
+            </div>
+        </div>
     </div>
 
-    <!-- Smart Navbar (Hidden on scroll down, shown on scroll up) -->
-    <nav id="smart-nav" class="fixed w-full z-50 transition-transform duration-500 translate-y-0">
-        <div class="glass-panel border-b border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 translate-y-[-100%]">
+        <div class="glass-strong">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex justify-between items-center h-20">
                     <!-- Logo -->
-                    <div class="flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                        <div class="relative w-10 h-10 flex items-center justify-center">
-                            <div class="absolute inset-0 border border-gold-500/30 rounded-full animate-spin-slow"></div>
-                            <div class="absolute inset-1 bg-gradient-to-br from-gold-400 to-yellow-700 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.5)]">
-                                <span class="text-black font-bold text-xs font-serif">CC</span>
-                            </div>
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-full border border-brand-500/30 flex items-center justify-center group-hover:border-brand-500 transition-colors duration-300">
+                            <span class="font-serif text-brand-500 font-bold text-xl">C</span>
                         </div>
-                        <div class="flex flex-col">
-                            <span class="text-xl font-bold tracking-widest font-serif text-white group-hover:text-gold-400 transition-colors">CHUNK CITY</span>
-                            <span class="text-[10px] tracking-[0.3em] text-gray-500 uppercase">Ganderbal</span>
-                        </div>
+                        <span class="font-serif text-xl tracking-wide text-white group-hover:text-brand-400 transition-colors">CHUNK CITY</span>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#experience" class="text-sm text-gray-400 hover:text-white transition-colors tracking-wide">Experience</a>
+                        <a href="#menu" class="text-sm text-gray-400 hover:text-white transition-colors tracking-wide">Menu</a>
+                        <a href="#testimonials" class="text-sm text-gray-400 hover:text-white transition-colors tracking-wide">Stories</a>
+                        <a href="#faq" class="text-sm text-gray-400 hover:text-white transition-colors tracking-wide">FAQ</a>
                     </div>
 
-                    <!-- Desktop Actions -->
-                    <div class="hidden md:flex items-center gap-6">
-                        <a href="#menu" class="text-sm text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-wider">Menu</a>
-                        <a href="#reviews" class="text-sm text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-wider">Reviews</a>
-                        <button onclick="openBookingModal()" class="text-sm text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-wider">Reservations</button>
-                    </div>
-
-                    <!-- Mobile Actions -->
+                    <!-- CTA -->
                     <div class="flex items-center gap-4">
-                        <button onclick="toggleChat()" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gold-500 hover:bg-gold-500 hover:text-black transition-all duration-300">
-                            <i class="fas fa-robot"></i>
+                        <button onclick="openReservation()" class="hidden md:flex items-center gap-2 px-6 py-2.5 bg-white text-dark-900 rounded-full text-sm font-medium hover:bg-brand-50 transition-all duration-300 magnetic-btn">
+                            <span>Reserve Table</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="toggleCart()" class="relative w-10 h-10 rounded-full glass-card flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300 group">
-                            <i class="fas fa-shopping-bag group-hover:scale-110 transition-transform"></i>
-                            <span id="cart-count" class="absolute -top-1 -right-1 bg-gold-500 text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center transform scale-0 transition-transform duration-300 border-2 border-black">0</span>
+                        <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
                         </button>
                     </div>
                 </div>
@@ -188,652 +280,758 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        <!-- Particles -->
-        <div id="particles-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
-
-        <div class="relative z-10 container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-            <div class="order-2 md:order-1 text-center md:text-left reveal active">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6 border-gold-500/20">
-                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                    <span class="text-xs text-gold-400 uppercase tracking-widest">Now Open for Dine-in</span>
-                </div>
-                
-                <h1 class="text-6xl md:text-8xl font-bold font-serif leading-[0.9] mb-6">
-                    Taste The <br>
-                    <span class="text-gold-gradient italic">Golden Era</span>
-                </h1>
-                
-                <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-lg mx-auto md:mx-0 font-light leading-relaxed">
-                    Where authentic Kashmiri Wazwan meets the precision of modern gastronomy. An experience beyond food.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <button onclick="scrollToMenu()" class="group relative px-8 py-4 bg-gold-500 text-black font-bold rounded-none overflow-hidden transition-all hover:shadow-[0_0_30px_rgba(212,175,55,0.4)]">
-                        <div class="absolute inset-0 w-full h-full bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500 skew-x-12"></div>
-                        <span class="relative flex items-center gap-2">
-                            Explore Menu <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </span>
-                    </button>
-                    <button onclick="openBookingModal()" class="px-8 py-4 border border-white/20 text-white font-semibold hover:bg-white/5 transition-all backdrop-blur-sm">
-                        Book Experience
-                    </button>
-                </div>
-            </div>
-            
-            <div class="order-1 md:order-2 relative reveal active delay-200">
-                <div class="relative z-10 animate-float">
-                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Premium Food" class="w-full rounded-2xl shadow-2xl border border-white/10 mask-image-gradient">
-                    <!-- Floating Badge -->
-                    <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-xl border-l-4 border-gold-500 flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
-                        <div class="text-3xl font-bold text-gold-500 font-serif">4.9</div>
-                        <div class="text-xs text-gray-300 leading-tight">Google<br>Rating</div>
-                    </div>
-                </div>
-                <!-- Decorative Elements -->
-                <div class="absolute inset-0 bg-gold-500/20 blur-[100px] rounded-full -z-10"></div>
-                <div class="absolute -inset-4 border border-gold-500/20 rounded-2xl -z-10 transform rotate-3"></div>
-            </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-dark-900/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#experience" onclick="toggleMobileMenu()" class="text-2xl font-serif text-white hover:text-brand-400">Experience</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="text-2xl font-serif text-white hover:text-brand-400">Menu</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="text-2xl font-serif text-white hover:text-brand-400">Stories</a>
+            <button onclick="openReservation(); toggleMobileMenu()" class="mt-8 px-8 py-3 bg-brand-500 text-white rounded-full">Reserve Now</button>
         </div>
-    </section>
-
-    <!-- Smart Info Bar (The "Moving" Bar) -->
-    <div id="info-bar" class="sticky top-20 z-40 transition-all duration-300 opacity-100 translate-y-0">
-        <div class="glass-panel border-y border-white/5 backdrop-blur-xl">
-            <div class="max-w-7xl mx-auto px-4 py-3">
-                <div class="flex flex-wrap justify-center md:justify-between items-center gap-4 text-xs md:text-sm">
-                    <div class="flex items-center gap-6 md:gap-8">
-                        <div class="flex items-center gap-2 text-gold-400">
-                            <i class="fas fa-star"></i>
-                            <span class="text-white font-bold">4.7</span>
-                            <span class="text-gray-500 hidden sm:inline">(334 Reviews)</span>
-                        </div>
-                        <div class="h-4 w-[1px] bg-white/10 hidden md:block"></div>
-                        <div class="flex items-center gap-2 text-gray-300">
-                            <i class="fas fa-map-marker-alt text-red-500"></i>
-                            <span>Beehama, Ganderbal</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center gap-6 md:gap-8">
-                        <div class="flex items-center gap-2 text-gray-300">
-                            <i class="far fa-clock text-green-500"></i>
-                            <span>9:00 AM - 9:00 PM</span>
-                        </div>
-                        <a href="tel:+919906068811" class="flex items-center gap-2 text-gold-400 hover:text-white transition-colors">
-                            <i class="fas fa-phone-alt"></i>
-                            <span class="font-mono tracking-wider">99060 68811</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <button class="absolute top-6 right-6 text-white" onclick="toggleMobileMenu()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
     </div>
 
-    <!-- Menu Section -->
-    <section id="menu" class="py-24 relative">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16 reveal">
-                <span class="text-gold-500 text-sm font-bold tracking-[0.2em] uppercase mb-2 block">Curated Selection</span>
-                <h2 class="text-4xl md:text-6xl font-serif font-bold mb-6">The Menu</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
-            </div>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/20 rounded-full blur-[128px] animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[128px] animate-pulse delay-1000"></div>
+        </div>
 
-            <!-- Category Filter -->
-            <div class="flex justify-center mb-12 reveal">
-                <div class="inline-flex p-1 glass-card rounded-full overflow-x-auto max-w-full no-scrollbar" id="category-container">
-                    <!-- Injected via JS -->
+        <!-- Spotlight Effect -->
+        <div class="spotlight" id="spotlight"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="text-center lg:text-left order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 opacity-0" id="hero-badge">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-xs text-gray-300 tracking-widest uppercase">Now Open in Ganderbal</span>
+                </div>
+
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.9] mb-8">
+                    <span class="block overflow-hidden">
+                        <span class="hero-char inline-block">Taste</span>
+                    </span>
+                    <span class="block overflow-hidden">
+                        <span class="hero-char inline-block text-gradient-gold italic">The Golden</span>
+                    </span>
+                    <span class="block overflow-hidden">
+                        <span class="hero-char inline-block">Era</span>
+                    </span>
+                </h1>
+
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed opacity-0" id="hero-text">
+                    Where authentic Kashmiri Wazwan meets modern culinary artistry. An immersive dining experience crafted for the discerning palate.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start opacity-0" id="hero-cta">
+                    <button onclick="scrollToSection('menu')" class="group px-8 py-4 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-400 transition-all duration-300 flex items-center justify-center gap-2 magnetic-btn">
+                        <span>Explore Menu</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                    </button>
+                    <button onclick="openReservation()" class="px-8 py-4 glass text-white rounded-full font-medium hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2 magnetic-btn">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span>Book Experience</span>
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="mt-16 grid grid-cols-3 gap-8 border-t border-white/10 pt-8 opacity-0" id="hero-stats">
+                    <div>
+                        <div class="text-3xl font-serif text-white mb-1">4.9</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">Rating</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-serif text-white mb-1">334+</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">Reviews</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-serif text-white mb-1">50+</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">Dishes</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Menu Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
-                <!-- Injected via JS -->
+            <!-- Right Content - 3D Card Effect -->
+            <div class="order-1 lg:order-2 relative perspective-1000">
+                <div class="relative transform-gpu transition-transform duration-100 ease-out" id="hero-image-container">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-brand-500/20 to-purple-500/20 rounded-3xl blur-2xl opacity-50"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Premium Dining" 
+                             class="w-full h-[500px] object-cover image-mask">
+                        
+                        <!-- Floating Info Card -->
+                        <div class="absolute bottom-6 left-6 right-6 glass rounded-2xl p-4 flex items-center gap-4 transform translate-y-4 opacity-0" id="floating-card">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=100&q=80" class="w-16 h-16 rounded-xl object-cover" alt="Dish">
+                            <div class="flex-1">
+                                <div class="text-white font-medium mb-1">Chef's Special</div>
+                                <div class="text-brand-400 text-sm">Wazwan Platter</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-white font-serif text-xl">₹1,299</div>
+                                <div class="text-xs text-gray-500">per person</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 opacity-0" id="scroll-indicator">
+            <div class="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-brand-500 rounded-full animate-bounce"></div>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Reviews -->
-    <section id="reviews" class="py-24 bg-surface relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
-                <div>
-                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-2">Guest Experiences</h2>
-                    <p class="text-gray-400">Don't just take our word for it.</p>
-                </div>
-                <div class="flex gap-2 mt-4 md:mt-0">
-                    <button onclick="scrollReviews('left')" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-black hover:border-gold-500 transition-all"><i class="fas fa-arrow-left"></i></button>
-                    <button onclick="scrollReviews('right')" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-black hover:border-gold-500 transition-all"><i class="fas fa-arrow-right"></i></button>
-                </div>
+    <!-- Experience Section -->
+    <section id="experience" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <span class="text-brand-500 text-sm tracking-[0.3em] uppercase mb-4 block">The Experience</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-6">Beyond Dining</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Every detail meticulously crafted to transport you into a world where tradition meets innovation.</p>
             </div>
 
-            <div id="reviews-container" class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory no-scrollbar scroll-smooth" style="scrollbar-width: none; -ms-overflow-style: none;">
-                <!-- Injected via JS -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="group relative p-8 rounded-3xl glass hover-lift gradient-border">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="flame" class="w-7 h-7 text-brand-500"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Authentic Wazwan</h3>
+                    <p class="text-gray-400 leading-relaxed">Traditional Kashmiri cuisine prepared by master chefs using age-old recipes and techniques passed down through generations.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group relative p-8 rounded-3xl glass hover-lift gradient-border">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="sparkles" class="w-7 h-7 text-brand-500"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Modern Ambiance</h3>
+                    <p class="text-gray-400 leading-relaxed">A sophisticated interior design that blends contemporary aesthetics with warm, inviting Kashmiri hospitality.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group relative p-8 rounded-3xl glass hover-lift gradient-border">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="award" class="w-7 h-7 text-brand-500"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Premium Service</h3>
+                    <p class="text-gray-400 leading-relaxed">Attentive, personalized service that anticipates your needs and ensures every moment is memorable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Statistics -->
+    <section class="py-20 border-y border-white/5 bg-dark-800/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-serif text-white mb-2 counter" data-target="4.9">0</div>
+                    <div class="text-brand-500 text-sm tracking-widest uppercase">Google Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-serif text-white mb-2 counter" data-target="334">0</div>
+                    <div class="text-brand-500 text-sm tracking-widest uppercase">Happy Guests</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-serif text-white mb-2 counter" data-target="50">0</div>
+                    <div class="text-brand-500 text-sm tracking-widest uppercase">Unique Dishes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-serif text-white mb-2 counter" data-target="12">0</div>
+                    <div class="text-brand-500 text-sm tracking-widest uppercase">Expert Chefs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview Section -->
+    <section id="menu" class="py-32 relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-1/2 h-full bg-gradient-to-l from-brand-500/5 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <span class="text-brand-500 text-sm tracking-[0.3em] uppercase mb-4 block">Curated Selection</span>
+                    <h2 class="font-serif text-4xl md:text-6xl text-white">Signature Menu</h2>
+                </div>
+                <button class="mt-6 md:mt-0 text-white border-b border-brand-500 pb-1 hover:text-brand-400 transition-colors flex items-center gap-2 group">
+                    View Full Menu
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid">
+                <!-- Menu items injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-500 text-sm tracking-[0.3em] uppercase mb-4 block">Testimonials</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-6">Guest Stories</h2>
+            </div>
+
+            <div class="relative">
+                <div class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory no-scrollbar" id="testimonial-container" style="scrollbar-width: none; -ms-overflow-style: none;">
+                    <!-- Testimonials injected via JS -->
+                </div>
+                
+                <!-- Navigation -->
+                <div class="flex justify-center gap-4 mt-8">
+                    <button onclick="scrollTestimonials('left')" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all group">
+                        <i data-lucide="arrow-left" class="w-5 h-5 group-hover:text-white"></i>
+                    </button>
+                    <button onclick="scrollTestimonials('right')" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all group">
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / Experience Tiers -->
+    <section class="py-32 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-500 text-sm tracking-[0.3em] uppercase mb-4 block">Dining Options</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-6">Choose Your Experience</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic -->
+                <div class="glass rounded-3xl p-8 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl group-hover:bg-brand-500/20 transition-all"></div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Casual Dining</h3>
+                    <div class="text-gray-400 text-sm mb-6">Perfect for quick bites</div>
+                    <div class="text-4xl font-serif text-white mb-8">₹500<span class="text-lg text-gray-500">/person</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Fast Food Selection
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Soft Drinks Included
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Self Service
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full border border-white/20 text-white hover:bg-white hover:text-dark-900 transition-all">Select</button>
+                </div>
+
+                <!-- Premium -->
+                <div class="glass rounded-3xl p-8 hover-lift relative overflow-hidden border-brand-500/30 transform md:scale-105 bg-brand-500/5">
+                    <div class="absolute top-4 right-4 px-3 py-1 bg-brand-500 text-dark-900 text-xs font-bold rounded-full">POPULAR</div>
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/20 rounded-full blur-3xl"></div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Premium Feast</h3>
+                    <div class="text-gray-400 text-sm mb-6">Our recommended experience</div>
+                    <div class="text-4xl font-serif text-white mb-8">₹1,200<span class="text-lg text-gray-500">/person</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Wazwan Specialties
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Grilled Lamb Chops
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Premium Service
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Dessert Included
+                        </li>
+                    </ul>
+                    <button onclick="openReservation()" class="w-full py-3 rounded-full bg-brand-500 text-dark-900 font-bold hover:bg-brand-400 transition-all">Reserve Now</button>
+                </div>
+
+                <!-- Luxury -->
+                <div class="glass rounded-3xl p-8 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-all"></div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Royal Banquet</h3>
+                    <div class="text-gray-400 text-sm mb-6">For special occasions</div>
+                    <div class="text-4xl font-serif text-white mb-8">₹2,500<span class="text-lg text-gray-500">/person</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Full Wazwan Course
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Private Dining Area
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Personal Butler
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 text-sm">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            Complimentary Wine
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full border border-white/20 text-white hover:bg-white hover:text-dark-900 transition-all">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-32">
+        <div class="max-w-3xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-500 text-sm tracking-[0.3em] uppercase mb-4 block">FAQ</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Common Questions</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Items -->
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-white/5 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-white font-medium">What are your opening hours?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-brand-500 accordion-icon transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-gray-400">
+                            We are open daily from 9:00 AM to 9:00 PM. Our kitchen closes at 8:30 PM for the last order.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-white/5 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-white font-medium">Do you offer vegetarian options?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-brand-500 accordion-icon transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-gray-400">
+                            Yes, we have an extensive vegetarian menu including Veg Alfredo Pasta, Arrabbiata, Fried Rice, and various vegetarian appetizers.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-white/5 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-white font-medium">Is reservation necessary?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-brand-500 accordion-icon transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-gray-400">
+                            While walk-ins are welcome, we highly recommend making a reservation, especially for weekends and special occasions to ensure the best experience.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-white/5 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-white font-medium">Do you provide home delivery?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-brand-500 accordion-icon transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-gray-400">
+                            Yes, we offer delivery within Ganderbal area. You can also order through our website and pick up your order directly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-900 via-brand-900/20 to-dark-900"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[800px] h-[800px] bg-brand-500/10 rounded-full blur-[150px]"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-serif text-5xl md:text-7xl text-white mb-8 leading-tight">Ready for an<br><span class="text-gradient-gold">Unforgettable Experience?</span></h2>
+            <p class="text-gray-400 text-xl mb-12 max-w-2xl mx-auto">Join us at Chunk City and discover why we're Ganderbal's most celebrated dining destination.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openReservation()" class="px-10 py-5 bg-brand-500 text-dark-900 rounded-full font-bold text-lg hover:bg-brand-400 transition-all magnetic-btn shadow-[0_0_40px_rgba(222,154,51,0.3)]">
+                    Reserve Your Table
+                </button>
+                <a href="tel:+919906068811" class="px-10 py-5 glass text-white rounded-full font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    Call Now
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-black pt-20 pb-10 border-t border-white/10">
-        <div class="container mx-auto px-4">
+    <footer class="border-t border-white/5 pt-20 pb-10 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="grid md:grid-cols-4 gap-12 mb-16">
                 <div class="col-span-1 md:col-span-2">
                     <div class="flex items-center gap-3 mb-6">
-                        <div class="w-8 h-8 bg-gold-500 rounded-full flex items-center justify-center text-black font-bold font-serif">C</div>
-                        <span class="text-2xl font-serif font-bold">CHUNK CITY</span>
+                        <div class="w-12 h-12 rounded-full border border-brand-500/30 flex items-center justify-center">
+                            <span class="font-serif text-brand-500 font-bold text-2xl">C</span>
+                        </div>
+                        <span class="font-serif text-2xl tracking-wide text-white">CHUNK CITY</span>
                     </div>
-                    <p class="text-gray-500 max-w-sm mb-6">Redefining the culinary landscape of Ganderbal. Experience the perfect blend of heritage and modernity.</p>
+                    <p class="text-gray-500 max-w-sm mb-8 leading-relaxed">
+                        Redefining the culinary landscape of Ganderbal. Where every meal is a celebration of flavor, tradition, and innovation.
+                    </p>
                     <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-gold-500 hover:border-gold-500 transition-all"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-gold-500 hover:border-gold-500 transition-all"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-gold-500 hover:border-gold-500 transition-all"><i class="fab fa-google"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-brand-500 hover:border-brand-500 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-brand-500 hover:border-brand-500 transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-brand-500 hover:border-brand-500 transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
                     </div>
                 </div>
-                
+
                 <div>
                     <h4 class="text-white font-bold mb-6">Quick Links</h4>
-                    <ul class="space-y-4 text-gray-500">
-                        <li><a href="#" class="hover:text-gold-500 transition-colors">Home</a></li>
-                        <li><a href="#menu" class="hover:text-gold-500 transition-colors">Our Menu</a></li>
-                        <li><a href="#" onclick="openBookingModal()" class="hover:text-gold-500 transition-colors">Reservations</a></li>
-                        <li><a href="#reviews" class="hover:text-gold-500 transition-colors">Reviews</a></li>
+                    <ul class="space-y-4">
+                        <li><a href="#experience" class="text-gray-500 hover:text-brand-400 transition-colors">Experience</a></li>
+                        <li><a href="#menu" class="text-gray-500 hover:text-brand-400 transition-colors">Menu</a></li>
+                        <li><a href="#testimonials" class="text-gray-500 hover:text-brand-400 transition-colors">Stories</a></li>
+                        <li><a href="#faq" class="text-gray-500 hover:text-brand-400 transition-colors">FAQ</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h4 class="text-white font-bold mb-6">Contact</h4>
                     <ul class="space-y-4 text-gray-500">
-                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-gold-500"></i> Beehama, Ganderbal, J&K 191201</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-phone text-gold-500"></i> +91 99060 68811</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-gold-500"></i> hello@chunkcity.com</li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand-500 mt-0.5"></i>
+                            <span>Beehama, Ganderbal,<br>Jammu & Kashmir 191201</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-brand-500"></i>
+                            <span>+91 99060 68811</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-brand-500"></i>
+                            <span>9:00 AM - 9:00 PM</span>
+                        </li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-white/5 pt-8 text-center text-gray-600 text-sm">
-                &copy; 2026 Chunk City Restaurant. All Rights Reserved. Designed for Excellence.
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">&copy; 2026 Chunk City. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-600">
+                    <a href="#" class="hover:text-gray-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors">Terms of Service</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- Cart Drawer -->
-    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full md:w-[450px] bg-surface border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-500 z-[60] flex flex-col">
-        <div class="p-6 border-b border-white/10 flex justify-between items-center bg-black/50 backdrop-blur-md">
-            <h2 class="text-2xl font-serif font-bold">Your Order</h2>
-            <button onclick="toggleCart()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"><i class="fas fa-times"></i></button>
-        </div>
-        
-        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Empty State -->
-        </div>
-
-        <div class="p-6 bg-black/80 border-t border-white/10 backdrop-blur-md">
-            <div class="space-y-2 mb-6 text-sm">
-                <div class="flex justify-between text-gray-400"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
-                <div class="flex justify-between text-gray-400"><span>Taxes (5%)</span><span id="cart-tax">₹0</span></div>
-                <div class="flex justify-between text-xl font-bold text-white pt-2 border-t border-white/10"><span>Total</span><span id="cart-total" class="text-gold-500">₹0</span></div>
-            </div>
-            
-            <div class="space-y-3 mb-4">
-                <input type="text" id="user-name" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors">
-                <input type="tel" id="user-phone" placeholder="Phone Number" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors">
-                <select id="order-type" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors">
-                    <option value="Dine-in">Dine-in</option>
-                    <option value="Takeaway">Takeaway</option>
-                    <option value="Delivery">Delivery</option>
-                </select>
-                <textarea id="user-address" placeholder="Address (if Delivery)" rows="2" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors hidden"></textarea>
-            </div>
-
-            <button onclick="checkoutWhatsApp()" class="w-full py-4 bg-green-600 hover:bg-green-500 text-white font-bold rounded-lg flex items-center justify-center gap-2 transition-all hover:shadow-[0_0_20px_rgba(22,163,74,0.4)]">
-                <i class="fab fa-whatsapp text-xl"></i> Place Order on WhatsApp
-            </button>
-        </div>
-    </div>
-    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300"></div>
-
-    <!-- Booking Modal -->
-    <div id="booking-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center px-4">
-        <div class="absolute inset-0 bg-black/90 backdrop-blur-xl" onclick="closeBookingModal()"></div>
-        <div class="relative bg-surface w-full max-w-md rounded-2xl border border-white/10 p-8 shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="booking-content">
-            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white"><i class="fas fa-times text-xl"></i></button>
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-serif font-bold mb-2">Reserve Table</h2>
-                <p class="text-gray-400 text-sm">Secure your spot for an unforgettable evening</p>
-            </div>
-            <form onsubmit="submitBooking(event)" class="space-y-4">
-                <input type="text" placeholder="Your Name" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors">
-                <div class="grid grid-cols-2 gap-4">
-                    <input type="date" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors [color-scheme:dark]">
-                    <input type="time" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors [color-scheme:dark]">
-                </div>
-                <select class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors">
-                    <option>2 People</option>
-                    <option>4 People</option>
-                    <option>6 People</option>
-                    <option>8+ People</option>
-                </select>
-                <input type="tel" placeholder="Phone Number" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold-500 focus:outline-none transition-colors">
-                <button type="submit" class="w-full py-4 bg-gold-500 text-black font-bold rounded-xl hover:bg-gold-400 transition-all mt-4 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
-                    Confirm Reservation
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-dark-900/95 backdrop-blur-xl" onclick="closeReservation()"></div>
+        <div class="relative h-full flex items-center justify-center p-6">
+            <div class="glass rounded-3xl p-8 md:p-12 max-w-md w-full transform scale-95 opacity-0 transition-all duration-500" id="reservation-content">
+                <button onclick="closeReservation()" class="absolute top-6 right-6 text-gray-500 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Chatbot -->
-    <div id="chatbot" class="fixed bottom-24 right-4 md:right-8 w-[90vw] md:w-[380px] bg-surface border border-white/10 rounded-2xl shadow-2xl transform scale-0 origin-bottom-right transition-all duration-300 z-[60] overflow-hidden flex flex-col h-[550px]">
-        <div class="bg-gradient-to-r from-gold-600 to-yellow-600 p-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-gold-600 font-bold shadow-lg">
-                    <i class="fas fa-robot"></i>
+                
+                <div class="text-center mb-8">
+                    <h3 class="font-serif text-3xl text-white mb-2">Reserve Table</h3>
+                    <p class="text-gray-400 text-sm">Secure your spot for an unforgettable evening</p>
                 </div>
-                <div>
-                    <h4 class="font-bold text-black">Chunk Concierge</h4>
-                    <div class="flex items-center gap-1 text-[10px] text-black/70 font-bold uppercase tracking-wider">
-                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Online
+
+                <form onsubmit="handleReservation(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2">Name</label>
+                        <input type="text" required class="w-full bg-dark-900/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-500 focus:outline-none transition-colors" placeholder="Your full name">
                     </div>
-                </div>
-            </div>
-            <button onclick="toggleChat()" class="text-black/50 hover:text-black transition-colors">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 bg-[#0a0a0a] space-y-4">
-            <!-- Messages -->
-        </div>
-        <div class="p-4 bg-surface border-t border-white/5">
-            <!-- Quick Chips -->
-            <div class="flex gap-2 overflow-x-auto pb-3 mb-2 no-scrollbar" id="chat-chips">
-                <button onclick="sendQuickMessage('View Menu')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs hover:bg-gold-500 hover:text-black hover:border-gold-500 transition-all">View Menu</button>
-                <button onclick="sendQuickMessage('Book Table')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs hover:bg-gold-500 hover:text-black hover:border-gold-500 transition-all">Book Table</button>
-                <button onclick="sendQuickMessage('Call Restaurant')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs hover:bg-gold-500 hover:text-black hover:border-gold-500 transition-all">Call Now</button>
-            </div>
-            <div class="flex gap-2">
-                <input type="text" id="chat-input" placeholder="Ask about menu, prices..." class="flex-1 bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:border-gold-500 focus:outline-none transition-colors" onkeypress="handleChatKey(event)">
-                <button onclick="sendMessage()" class="w-10 h-10 bg-gold-500 rounded-xl flex items-center justify-center text-black hover:bg-gold-400 transition-all shadow-lg shadow-gold-500/20">
-                    <i class="fas fa-paper-plane text-sm"></i>
-                </button>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Date</label>
+                            <input type="date" required class="w-full bg-dark-900/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-500 focus:outline-none transition-colors [color-scheme:dark]">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Time</label>
+                            <input type="time" required class="w-full bg-dark-900/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-500 focus:outline-none transition-colors [color-scheme:dark]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2">Guests</label>
+                        <select class="w-full bg-dark-900/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-500 focus:outline-none transition-colors">
+                            <option>2 People</option>
+                            <option>4 People</option>
+                            <option>6 People</option>
+                            <option>8+ People</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2">Phone</label>
+                        <input type="tel" required class="w-full bg-dark-900/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-500 focus:outline-none transition-colors" placeholder="+91 98765 43210">
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-brand-500 text-dark-900 font-bold rounded-xl hover:bg-brand-400 transition-all mt-6">
+                        Confirm Reservation
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 
     <script>
-        // --- Data ---
-        const menuData = [
-            { id: 1, name: "French Fries", price: 120, category: "Sides", img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80", veg: true },
-            { id: 2, name: "Peri Peri Fries", price: 140, category: "Sides", img: "https://images.unsplash.com/photo-1573080496987-a199f8cd74c5?auto=format&fit=crop&w=600&q=80", veg: true },
-            { id: 3, name: "Cheesy Garlic Bread", price: 150, category: "Sides", img: "https://images.unsplash.com/photo-1573140247632-f921350405cd?auto=format&fit=crop&w=600&q=80", veg: true },
-            { id: 4, name: "Crispy Chicken Strips", price: 220, category: "Crispy", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80", veg: false, tag: "Bestseller" },
-            { id: 5, name: "Chicken Nuggets", price: 220, category: "Crispy", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 6, name: "Chicken Popcorn", price: 180, category: "Crispy", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 7, name: "Chicken Lollipop", price: 180, category: "Starters", img: "https://images.unsplash.com/photo-1569691899455-88464f6d3ab1?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 8, name: "Chunk Special Chicken", price: 299, category: "Starters", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80", veg: false, tag: "Chef's Special" },
-            { id: 9, name: "Family Chicken Bucket", price: 699, category: "Crispy", img: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80", veg: false, tag: "Family Pack" },
-            { id: 10, name: "Chicken Alfredo Pasta", price: 300, category: "Pasta", img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 11, name: "Veg Alfredo Pasta", price: 150, category: "Pasta", img: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80", veg: true },
-            { id: 12, name: "Arrabbiata Pasta", price: 150, category: "Pasta", img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=600&q=80", veg: true },
-            { id: 13, name: "Grilled Lamb Chops", price: 499, category: "Grill", img: "https://images.unsplash.com/photo-1544025162-d76690b60944?auto=format&fit=crop&w=600&q=80", veg: false, tag: "Premium" },
-            { id: 14, name: "Uzbeki Pulao", price: 500, category: "Rice", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 15, name: "Kabuli Pulao", price: 550, category: "Rice", img: "https://images.unsplash.com/photo-1603133872878-684f208fb74b?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 16, name: "Chicken Fried Rice", price: 199, category: "Chinese", img: "https://images.unsplash.com/photo-1603133872878-684f208fb74b?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 17, name: "Chilli Chicken", price: 260, category: "Chinese", img: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 18, name: "Chicken Manchurian", price: 270, category: "Chinese", img: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 19, name: "Steamed Momos", price: 100, category: "Momos", img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 20, name: "Fried Momos", price: 120, category: "Momos", img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80", veg: false },
-            { id: 21, name: "Coca Cola", price: 50, category: "Beverages", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80", veg: true },
-            { id: 22, name: "Virgin Mojito", price: 120, category: "Beverages", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80", veg: true, tag: "Refreshing" }
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Data
+        const menuItems = [
+            { name: "Wazwan Platter", price: "₹1,299", category: "Signature", image: "https://images.unsplash.com/photo-1544025162-d76690b60944?auto=format&fit=crop&w=600&q=80", tag: "Chef's Choice" },
+            { name: "Grilled Lamb Chops", price: "₹499", category: "Grill", image: "https://images.unsplash.com/photo-1544025162-d76690b60944?auto=format&fit=crop&w=600&q=80", tag: "Popular" },
+            { name: "Chicken Alfredo Pasta", price: "₹300", category: "Pasta", image: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=600&q=80" },
+            { name: "Crispy Chicken Strips", price: "₹220", category: "Crispy", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80", tag: "Bestseller" },
+            { name: "Uzbeki Pulao", price: "₹500", category: "Rice", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" },
+            { name: "Peri Peri Fries", price: "₹140", category: "Sides", image: "https://images.unsplash.com/photo-1573080496987-a199f8cd74c5?auto=format&fit=crop&w=600&q=80" }
         ];
 
-        const reviews = [
-            { name: "Raina Irshad", text: "Visited Chunk City today, and it was a fantastic experience! Located right in the heart of Ganderbal. The service is truly five-star.", rating: 5, role: "Food Blogger" },
-            { name: "ZAHEER ABASS", text: "If you're looking for a spot with great food and a cool atmosphere, look no further! The food here is absolutely delicious.", rating: 5, role: "Local Guide" },
-            { name: "Sajad Ahmad", text: "My recent visit to CHUNK CITY was an absolute delight from start to finish. The service was impeccable. #ChunkCityTheCityOfGold", rating: 5, role: "Verified Customer" },
-            { name: "AsIf_01", text: "Perfect vibe for family & friends. Authentic Afgani, Malai Tikka & wide range of Pizza's at very affordable price.", rating: 5, role: "Regular" },
-            { name: "Bisma Fayaz", text: "Ordered takeout, and I was amazed by the quality! The packaging was spill-proof, and the delivery was fast.", rating: 5, role: "Verified Customer" },
-            { name: "Umaiz Wani", text: "Superb Experience, good taste & affordable prices. Hygiene is next level: feels like dining in 5star.", rating: 5, role: "Critic" }
+        const testimonials = [
+            { name: "Raina Irshad", role: "Food Blogger", text: "Visited Chunk City today, and it was a fantastic experience! The service is truly five-star; the staff is attentive and professional.", rating: 5 },
+            { name: "ZAHEER ABASS", role: "Local Guide", text: "If you're looking for a spot with great food and a cool atmosphere, look no further! The food here is absolutely delicious.", rating: 5 },
+            { name: "Sajad Ahmad", role: "Verified Customer", text: "My recent visit to CHUNK CITY was an absolute delight from start to finish. The entire experience was a testament to the chef's skill.", rating: 5 },
+            { name: "AsIf_01", role: "Regular", text: "Perfect vibe for family & friends. Authentic Afgani, Malai Tikka & wide range of Pizza's at very affordable price.", rating: 5 }
         ];
 
-        let cart = JSON.parse(localStorage.getItem('chunkCityCart')) || [];
-        let activeCategory = 'All';
-
-        // --- Initialization ---
-        document.addEventListener('DOMContentLoaded', () => {
-            renderCategories();
-            renderMenu();
-            renderReviews();
-            updateCartUI();
-            initParticles();
-            initScrollReveal();
-            initSmartNav();
+        // Loading Animation
+        window.addEventListener('load', () => {
+            const loaderBar = document.getElementById('loader-bar');
+            const loader = document.getElementById('loader');
             
-            // Initial Chat Message
+            loaderBar.style.width = '100%';
+            
             setTimeout(() => {
-                addChatMessage("bot", "Welcome to Chunk City! 👋 I can help you browse the menu, check prices, or book a table. Try clicking the chips below or type 'Menu'!");
-            }, 1000);
+                loader.classList.add('hidden');
+                initAnimations();
+            }, 1200);
         });
 
-        // --- Smart Navbar Logic ---
-        function initSmartNav() {
-            let lastScroll = 0;
-            const nav = document.getElementById('smart-nav');
-            const infoBar = document.getElementById('info-bar');
-            
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.pageYOffset;
-                
-                if (currentScroll > 100) {
-                    // Scrolled down
-                    if (currentScroll > lastScroll) {
-                        nav.style.transform = 'translateY(-100%)';
-                        infoBar.style.transform = 'translateY(-100%)';
-                        infoBar.style.opacity = '0';
-                    } else {
-                        // Scrolled up
-                        nav.style.transform = 'translateY(0)';
-                        infoBar.style.transform = 'translateY(0)';
-                        infoBar.style.opacity = '1';
-                    }
-                } else {
-                    nav.style.transform = 'translateY(0)';
-                }
-                lastScroll = currentScroll;
+        // GSAP Animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Navbar entrance
+            gsap.to('#navbar', {
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: 0.5
             });
-        }
 
-        // --- Particle System ---
-        function initParticles() {
-            const container = document.getElementById('particles-container');
-            for(let i=0; i<20; i++) {
-                const p = document.createElement('div');
-                p.classList.add('particle');
-                p.style.left = Math.random() * 100 + '%';
-                p.style.top = Math.random() * 100 + '%';
-                p.style.width = Math.random() * 5 + 2 + 'px';
-                p.style.height = p.style.width;
-                p.style.animationDuration = (Math.random() * 10 + 10) + 's';
-                p.style.animationDelay = (Math.random() * 5) + 's';
-                container.appendChild(p);
-            }
-        }
+            // Hero animations
+            gsap.to('#hero-badge', {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                delay: 0.8
+            });
 
-        // --- Scroll Reveal ---
-        function initScrollReveal() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
+            gsap.to('.hero-char', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'power3.out',
+                delay: 1
+            });
+
+            gsap.to('#hero-text', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 1.4
+            });
+
+            gsap.to('#hero-cta', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 1.6
+            });
+
+            gsap.to('#hero-stats', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 1.8
+            });
+
+            gsap.to('#floating-card', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 2
+            });
+
+            gsap.to('#scroll-indicator', {
+                opacity: 1,
+                duration: 0.8,
+                delay: 2.2
+            });
+
+            // Counter animation
+            gsap.utils.toArray('.counter').forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const isDecimal = target % 1 !== 0;
+                
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: 'top 80%',
+                    once: true,
+                    onEnter: () => {
+                        gsap.to(counter, {
+                            innerHTML: target,
+                            duration: 2,
+                            snap: { innerHTML: isDecimal ? 0.1 : 1 },
+                            ease: 'power2.out'
+                        });
                     }
                 });
-            }, { threshold: 0.1 });
+            });
 
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            // Scroll reveal animations
+            gsap.utils.toArray('section').forEach(section => {
+                gsap.from(section.querySelectorAll('h2, h3, p, .glass, .hover-lift'), {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 70%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power2.out'
+                });
+            });
         }
 
-        // --- Menu Logic ---
-        function renderCategories() {
-            const categories = ['All', ...new Set(menuData.map(item => item.category))];
-            const container = document.getElementById('category-container');
-            container.innerHTML = categories.map(cat => `
-                <button onclick="filterMenu('${cat}')" 
-                    class="px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${activeCategory === cat ? 'bg-gold-500 text-black shadow-[0_0_15px_rgba(212,175,55,0.4)]' : 'text-gray-400 hover:text-white hover:bg-white/5'}">
-                    ${cat}
-                </button>
-            `).join('');
-        }
-
-        function filterMenu(category) {
-            activeCategory = category;
-            renderCategories();
+        // 3D Tilt Effect for Hero Image
+        const heroContainer = document.getElementById('hero-image-container');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return;
             
-            // Animate Grid Out
-            const grid = document.getElementById('menu-grid');
-            grid.style.opacity = '0';
-            grid.style.transform = 'translateY(10px)';
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
             
-            setTimeout(() => {
-                renderMenu();
-                grid.style.opacity = '1';
-                grid.style.transform = 'translateY(0)';
-            }, 300);
-        }
-
-        function renderMenu() {
-            const container = document.getElementById('menu-grid');
-            const filtered = activeCategory === 'All' ? menuData : menuData.filter(item => item.category === activeCategory);
+            heroContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
             
-            container.innerHTML = filtered.map((item, index) => {
-                const inCart = cart.find(c => c.id === item.id);
-                const btnClass = inCart ? 'btn-added' : 'bg-white/5 hover:bg-gold-500 hover:text-black border-white/10 hover:border-gold-500';
-                const btnText = inCart ? '<i class="fas fa-check"></i> Added' : '<i class="fas fa-plus"></i> Add to Order';
-                const btnAction = inCart ? `removeFromCart(${item.id})` : `addToCart(${item.id})`;
-                
-                return `
-                <div class="menu-item-card glass-card rounded-2xl overflow-hidden group relative reveal" style="transition-delay: ${index * 50}ms">
-                    ${item.tag ? `<div class="absolute top-4 left-4 z-20 bg-gold-500 text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">${item.tag}</div>` : ''}
-                    <div class="absolute top-4 right-4 z-20 w-6 h-6 rounded-full border ${item.veg ? 'border-green-500' : 'border-red-500'} flex items-center justify-center bg-black/50 backdrop-blur-md">
-                        <div class="w-3 h-3 rounded-full ${item.veg ? 'bg-green-500' : 'bg-red-500'}"></div>
-                    </div>
-                    
-                    <div class="h-56 overflow-hidden relative">
-                        <div class="absolute inset-0 img-skeleton z-0"></div>
-                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 relative z-10" loading="lazy" onload="this.previousElementSibling.style.display='none'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60 z-10"></div>
-                    </div>
-                    
-                    <div class="p-6 relative z-20">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-white group-hover:text-gold-400 transition-colors font-serif leading-tight">${item.name}</h3>
-                            <span class="text-lg font-bold text-gold-500 font-mono">₹${item.price}</span>
-                        </div>
-                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-6">${item.category}</p>
-                        
-                        <button id="btn-${item.id}" onclick="${btnAction}" class="w-full py-3 rounded-xl font-semibold transition-all duration-300 border ${btnClass} flex items-center justify-center gap-2">
-                            ${btnText}
-                        </button>
-                    </div>
-                </div>
-            `}).join('');
-        }
-
-        // --- Cart Logic ---
-        function addToCart(id) {
-            const item = menuData.find(i => i.id === id);
-            const existing = cart.find(i => i.id === id);
-            
-            if (existing) {
-                existing.qty++;
-            } else {
-                cart.push({ ...item, qty: 1 });
-            }
-            saveCart();
-            updateCartUI();
-            updateMenuButton(id, true);
-        }
-
-        function removeFromCart(id) {
-            cart = cart.filter(i => i.id !== id);
-            saveCart();
-            updateCartUI();
-            updateMenuButton(id, false);
-        }
-
-        function updateMenuButton(id, isAdded) {
-            const btn = document.getElementById(`btn-${id}`);
-            if (!btn) return; // If filtered out
-            
-            if (isAdded) {
-                btn.className = "w-full py-3 rounded-xl font-semibold transition-all duration-300 border btn-added flex items-center justify-center gap-2";
-                btn.innerHTML = '<i class="fas fa-check"></i> Added';
-                btn.onclick = () => removeFromCart(id);
-            } else {
-                btn.className = "w-full py-3 rounded-xl font-semibold transition-all duration-300 border bg-white/5 hover:bg-gold-500 hover:text-black border-white/10 hover:border-gold-500 flex items-center justify-center gap-2 text-white";
-                btn.innerHTML = '<i class="fas fa-plus"></i> Add to Order';
-                btn.onclick = () => addToCart(id);
-            }
-        }
-
-        function updateQty(id, change) {
-            const item = cart.find(i => i.id === id);
-            if (item) {
-                item.qty += change;
-                if (item.qty <= 0) {
-                    removeFromCart(id);
-                } else {
-                    saveCart();
-                    updateCartUI();
-                }
-            }
-        }
-
-        function saveCart() {
-            localStorage.setItem('chunkCityCart', JSON.stringify(cart));
-        }
-
-        function updateCartUI() {
-            const count = cart.reduce((sum, item) => sum + item.qty, 0);
-            const badge = document.getElementById('cart-count');
-            badge.innerText = count;
-            badge.classList.toggle('scale-0', count === 0);
-            
-            // Bounce animation
-            if(count > 0) {
-                badge.classList.add('scale-125');
-                setTimeout(() => badge.classList.remove('scale-125'), 200);
-            }
-
-            const container = document.getElementById('cart-items');
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-gray-600 space-y-4">
-                        <div class="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center text-3xl">
-                            <i class="fas fa-shopping-basket"></i>
-                        </div>
-                        <p>Your cart is empty</p>
-                        <button onclick="toggleCart(); scrollToMenu()" class="text-gold-500 hover:underline text-sm">Start Ordering</button>
-                    </div>`;
-            } else {
-                container.innerHTML = cart.map(item => `
-                    <div class="flex gap-4 bg-white/5 p-3 rounded-xl border border-white/5 animate-fade-up">
-                        <img src="${item.img}" class="w-16 h-16 rounded-lg object-cover">
-                        <div class="flex-1 flex flex-col justify-between">
-                            <div class="flex justify-between items-start">
-                                <h4 class="font-bold text-sm text-white line-clamp-1">${item.name}</h4>
-                                <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-red-500 transition-colors"><i class="fas fa-trash-alt text-xs"></i></button>
-                            </div>
-                            <div class="flex justify-between items-end">
-                                <span class="text-gold-500 font-mono text-sm">₹${item.price * item.qty}</span>
-                                <div class="flex items-center gap-3 bg-black/30 rounded-lg p-1">
-                                    <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center hover:text-white text-gray-400 transition-colors">-</button>
-                                    <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                                    <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center hover:text-white text-gray-400 transition-colors">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-            }
-            
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const tax = Math.round(subtotal * 0.05);
-            document.getElementById('cart-subtotal').innerText = '₹' + subtotal;
-            document.getElementById('cart-tax').innerText = '₹' + tax;
-            document.getElementById('cart-total').innerText = '₹' + (subtotal + tax);
-        }
-
-        function toggleCart() {
-            const drawer = document.getElementById('cart-drawer');
-            const overlay = document.getElementById('cart-overlay');
-            const isOpen = !drawer.classList.contains('translate-x-full');
-            
-            if (isOpen) {
-                drawer.classList.add('translate-x-full');
-                overlay.classList.remove('opacity-100');
-                setTimeout(() => overlay.classList.add('hidden'), 300);
-            } else {
-                drawer.classList.remove('translate-x-full');
-                overlay.classList.remove('hidden');
-                setTimeout(() => overlay.classList.add('opacity-100'), 10);
-            }
-        }
-
-        // Toggle Address field based on Order Type
-        document.getElementById('order-type')?.addEventListener('change', (e) => {
-            const addr = document.getElementById('user-address');
-            if (e.target.value === 'Delivery') {
-                addr.classList.remove('hidden');
-                addr.required = true;
-            } else {
-                addr.classList.add('hidden');
-                addr.required = false;
-            }
+            // Spotlight effect
+            const spotlight = document.getElementById('spotlight');
+            spotlight.style.left = e.pageX + 'px';
+            spotlight.style.top = e.pageY + 'px';
         });
 
-        function checkoutWhatsApp() {
-            if (cart.length === 0) return;
-            
-            const name = document.getElementById('user-name').value || 'Guest';
-            const phone = document.getElementById('user-phone').value || 'Not provided';
-            const type = document.getElementById('order-type').value;
-            const address = document.getElementById('user-address').value || 'N/A';
-            
-            let message = `*New Order from Chunk City Website*%0A%0A`;
-            message += `*Customer:* ${name}%0A`;
-            message += `*Phone:* ${phone}%0A`;
-            message += `*Type:* ${type}%0A`;
-            if(type === 'Delivery') message += `*Address:* ${address}%0A`;
-            message += `%0A*Order Details:*%0A`;
-            
-            cart.forEach(item => {
-                message += `▸ ${item.name} x${item.qty} = ₹${item.price * item.qty}%0A`;
-            });
-            
-            const total = document.getElementById('cart-total').innerText;
-            message += `%0A*Total: ${total}*`;
-            
-            window.open(`https://wa.me/919906068811?text=${message}`, '_blank');
-        }
+        // Reset tilt on mouse leave
+        document.addEventListener('mouseleave', () => {
+            heroContainer.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
 
-        // --- Reviews ---
-        function renderReviews() {
-            const container = document.getElementById('reviews-container');
-            container.innerHTML = reviews.map(r => `
-                <div class="min-w-[300px] md:min-w-[400px] glass-card p-8 rounded-2xl snap-center border-t border-white/10 relative overflow-hidden group hover:border-gold-500/30 transition-colors">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-quote-right text-6xl text-gold-500"></i>
+        // Render Menu
+        function renderMenu() {
+            const container = document.getElementById('menu-grid');
+            container.innerHTML = menuItems.map((item, index) => `
+                <div class="group relative rounded-2xl overflow-hidden glass hover-lift cursor-pointer" onclick="openReservation()">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <div class="flex items-center gap-1 mb-6 text-gold-500 text-xs">
-                        ${Array(5).fill('<i class="fas fa-star"></i>').join('')}
-                    </div>
-                    <p class="text-gray-300 mb-8 leading-relaxed font-light text-lg">"${r.text}"</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-700 to-black flex items-center justify-center font-bold text-gold-500 border border-white/10">
-                            ${r.name.charAt(0)}
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white">${r.name}</h4>
-                            <p class="text-xs text-gold-500/80 uppercase tracking-wider">${r.role}</p>
+                    ${item.tag ? `<div class="absolute top-4 left-4 px-3 py-1 bg-brand-500 text-dark-900 text-xs font-bold rounded-full">${item.tag}</div>` : ''}
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="text-xs text-brand-400 uppercase tracking-wider mb-1">${item.category}</div>
+                        <h3 class="text-xl font-serif text-white mb-2">${item.name}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-serif text-white">${item.price}</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-500 hover:text-dark-900 transition-all">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
             `).join('');
+            lucide.createIcons();
         }
 
-        function scrollReviews(direction) {
-            const container = document.getElementById('reviews-container');
-            const scrollAmount = 320;
-            if (direction === 'left') {
-                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            } else {
-                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        // Render Testimonials
+        function renderTestimonials() {
+            const container = document.getElementById('testimonial-container');
+            container.innerHTML = testimonials.map(t => `
+                <div class="min-w-[350px] md:min-w-[400px] glass rounded-3xl p-8 snap-center hover-lift">
+                    <div class="flex gap-1 mb-6">
+                        ${Array(5).fill('<i data-lucide="star" class="w-4 h-4 text-brand-500 fill-brand-500"></i>').join('')}
+                    </div>
+                    <p class="text-gray-300 mb-8 leading-relaxed text-lg">"${t.text}"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 font-bold text-lg border border-brand-500/20">
+                            ${t.name.charAt(0)}
+                        </div>
+                        <div>
+                            <div class="text-white font-medium">${t.name}</div>
+                            <div class="text-sm text-gray-500">${t.role}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Testimonial Scroll
+        function scrollTestimonials(direction) {
+            const container = document.getElementById('testimonial-container');
+            const scrollAmount = 400;
+            container.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Accordion
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            const isOpen = content.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.accordion-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+            
+            // Open clicked if was closed
+            if (!isOpen) {
+                content.classList.add('active');
+                icon.style.transform = 'rotate(45deg)';
             }
         }
 
-        // --- Booking Modal ---
-        function openBookingModal() {
-            const modal = document.getElementById('booking-modal');
-            const content = document.getElementById('booking-content');
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // Reservation Modal
+        function openReservation() {
+            const modal = document.getElementById('reservation-modal');
+            const content = document.getElementById('reservation-content');
             modal.classList.remove('hidden');
             setTimeout(() => {
                 content.classList.remove('scale-95', 'opacity-0');
@@ -841,109 +1039,52 @@
             }, 10);
         }
 
-        function closeBookingModal() {
-            const modal = document.getElementById('booking-modal');
-            const content = document.getElementById('booking-content');
+        function closeReservation() {
+            const modal = document.getElementById('reservation-modal');
+            const content = document.getElementById('reservation-content');
             content.classList.remove('scale-100', 'opacity-100');
             content.classList.add('scale-95', 'opacity-0');
             setTimeout(() => modal.classList.add('hidden'), 300);
         }
 
-        function submitBooking(e) {
+        function handleReservation(e) {
             e.preventDefault();
             const formData = new FormData(e.target);
-            const data = Object.fromEntries(formData);
             
+            // WhatsApp integration
             let message = `*Table Reservation Request*%0A%0A`;
-            message += `Name: ${data.name || document.querySelector('#booking-modal input').value}%0A`; // Simple fallback
-            // In a real app, map inputs properly. For now, generic:
-            message += `Requesting table reservation at Chunk City.`;
+            message += `Name: ${e.target.querySelector('input[type="text"]').value}%0A`;
+            message += `Date: ${e.target.querySelector('input[type="date"]').value}%0A`;
+            message += `Time: ${e.target.querySelector('input[type="time"]').value}%0A`;
+            message += `Guests: ${e.target.querySelector('select').value}%0A`;
+            message += `Phone: ${e.target.querySelector('input[type="tel"]').value}`;
             
             window.open(`https://wa.me/919906068811?text=${message}`, '_blank');
-            closeBookingModal();
+            closeReservation();
         }
 
-        // --- Chatbot Logic ---
-        function toggleChat() {
-            const chat = document.getElementById('chatbot');
-            if (chat.classList.contains('scale-0')) {
-                chat.classList.remove('scale-0');
-                chat.classList.add('scale-100');
-            } else {
-                chat.classList.remove('scale-100');
-                chat.classList.add('scale-0');
-            }
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
         }
 
-        function handleChatKey(e) {
-            if (e.key === 'Enter') sendMessage();
-        }
+        // Initialize
+        renderMenu();
+        renderTestimonials();
 
-        function sendQuickMessage(text) {
-            addChatMessage("user", text);
-            processBotResponse(text);
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('chat-input');
-            const msg = input.value.trim();
-            if (!msg) return;
+        // Magnetic button effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                this.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
             
-            addChatMessage("user", msg);
-            input.value = '';
-            processBotResponse(msg);
-        }
-
-        function addChatMessage(sender, text) {
-            const container = document.getElementById('chat-messages');
-            const div = document.createElement('div');
-            div.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'} animate-fade-up`;
-            
-            const bubble = document.createElement('div');
-            bubble.className = `max-w-[80%] px-4 py-2 rounded-2xl text-sm ${sender === 'user' ? 'bg-gold-500 text-black rounded-br-none' : 'bg-white/10 text-white border border-white/5 rounded-bl-none'}`;
-            bubble.innerText = text;
-            
-            div.appendChild(bubble);
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-        }
-
-        function processBotResponse(msg) {
-            setTimeout(() => {
-                msg = msg.toLowerCase();
-                let response = "";
-                let action = null;
-
-                if (msg.includes('menu') || msg.includes('food') || msg.includes('eat')) {
-                    response = "Here is our menu! We specialize in Wazwan, Crispy Chicken, and Pasta.";
-                    action = () => { toggleChat(); setTimeout(scrollToMenu, 500); };
-                } else if (msg.includes('book') || msg.includes('table') || msg.includes('reservation')) {
-                    response = "I can help you reserve a table. Opening the booking form now...";
-                    action = () => { toggleChat(); setTimeout(openBookingModal, 500); };
-                } else if (msg.includes('call') || msg.includes('phone') || msg.includes('contact')) {
-                    response = "You can reach us at 99060 68811. Calling now...";
-                    action = () => window.location.href = "tel:+919906068811";
-                } else if (msg.includes('price') || msg.includes('cost')) {
-                    response = "Our prices range from ₹50 for beverages to ₹699 for family buckets. What are you looking for specifically?";
-                } else if (msg.includes('hour') || msg.includes('open') || msg.includes('time')) {
-                    response = "We are open daily from 9:00 AM to 9:00 PM.";
-                } else if (msg.includes('location') || msg.includes('where') || msg.includes('address')) {
-                    response = "We are located at Beehama, Ganderbal, J&K 191201. Opening map...";
-                    action = () => window.open("https://maps.app.goo.gl/StYmzwRAsagY5Zyf8", "_blank");
-                } else if (msg.includes('hi') || msg.includes('hello')) {
-                    response = "Hello! Welcome to Chunk City. How can I assist you today?";
-                } else {
-                    response = "I'm not sure I understand. Try asking about the 'Menu', 'Book Table', 'Call', or 'Location'.";
-                }
-
-                addChatMessage("bot", response);
-                if (action) setTimeout(action, 1500);
-            }, 600);
-        }
-
-        function scrollToMenu() {
-            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
-        }
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+            });
+        });
     </script>
 </body>
 </html>
